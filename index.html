@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en-PH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Junn Xavier | Software Developer</title>
+  <meta name="description" content="Junn Xavier is a Philippines-based software developer building practical web products, automation tools, and digital experiences.">
+  <meta name="author" content="Junn Xavier">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="/index2.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Junn Xavier">
+  <meta property="og:title" content="Junn Xavier | Software Developer">
+  <meta property="og:description" content="Projects, writing, and practical digital products by Junn Xavier.">
+  <meta property="og:image" content="/social-card.png">
+  <meta property="og:image:alt" content="Junn Xavier, Software Developer and Product Builder">
+  <meta property="og:locale" content="en_PH">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Junn Xavier | Software Developer">
+  <meta name="twitter:description" content="Projects, writing, and practical digital products by Junn Xavier.">
+  <meta name="twitter:image" content="/social-card.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], mono: ['JetBrains Mono', 'ui-monospace', 'monospace'] },
+          colors: { ios: '#007aff', canvas: '#f5f5f7', panel: '#ffffff', night: '#000000' }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root { color-scheme: light; --canvas: #f5f5f7; --panel: #ffffff; --ink: #1d1d1f; --subtle: #6e6e73; --line: #d2d2d7; --tint: #007aff; --tint-soft: #e8f2ff; }
+    .dark { color-scheme: dark; --canvas: #000000; --panel: #1c1c1e; --ink: #f5f5f7; --subtle: #98989d; --line: #38383a; --tint: #0a84ff; --tint-soft: #092b4c; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--canvas); color: var(--ink); font-family: Inter, system-ui, sans-serif; }
+    .glass { background: color-mix(in srgb, var(--canvas) 84%, transparent); backdrop-filter: blur(18px) saturate(150%); }
+    .surface { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
+    .app-icon { align-items: center; background: var(--tint-soft); border-radius: 13px; color: var(--tint); display: inline-flex; height: 46px; justify-content: center; width: 46px; }
+    .focus-ring:focus-visible { outline: 3px solid color-mix(in srgb, var(--tint) 55%, transparent); outline-offset: 3px; }
+    .skip-link { left: 1rem; position: fixed; top: -4rem; z-index: 60; }
+    .skip-link:focus { top: 1rem; }
+  </style>
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"/index2.html#person","name":"Junn Xavier","jobTitle":"Software Developer and Product Builder","description":"Philippines-based software developer building web products, automation tools, and digital experiences.","url":"/index2.html","image":"/social-card.png","address":{"@type":"PostalAddress","addressCountry":"PH"},"knowsAbout":["TypeScript","React","Next.js","Laravel","Node.js","PostgreSQL","Web development"]},{"@type":"ProfilePage","@id":"/index2.html#page","url":"/index2.html","name":"Junn Xavier | Software Developer","mainEntity":{"@id":"/index2.html#person"},"inLanguage":"en-PH"}]}
+  </script>
+</head>
+<body class="min-h-screen antialiased">
+  <a href="#content" class="skip-link focus-ring rounded-lg bg-panel px-4 py-2 text-sm font-semibold shadow-sm">Skip to content</a>
+
+  <header class="glass sticky top-0 z-40 border-b" style="border-color: var(--line);">
+    <div class="mx-auto flex h-16 max-w-5xl items-center justify-between px-5 sm:px-8">
+      <a href="#content" class="flex items-center gap-2 font-semibold tracking-tight"><span class="flex h-7 w-7 items-center justify-center rounded-[9px] bg-[#1d1d1f] text-xs font-bold text-white dark:bg-white dark:text-black">JX</span> Junn Xavier</a>
+      <nav aria-label="Primary navigation" class="hidden items-center gap-6 text-sm font-medium md:flex" style="color: var(--subtle);">
+        <a class="hover:text-[var(--ink)]" href="#projects">Projects</a><a class="hover:text-[var(--ink)]" href="#notes">Notes</a><a class="hover:text-[var(--ink)]" href="#about">About</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button id="themeButton" class="focus-ring flex h-9 w-9 items-center justify-center rounded-full border" style="border-color: var(--line);" aria-label="Toggle color theme" title="Toggle color theme"><i data-lucide="sun-medium" class="h-4 w-4"></i></button>
+        <button id="menuButton" class="focus-ring flex h-9 w-9 items-center justify-center rounded-full border md:hidden" style="border-color: var(--line);" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileMenu"><i data-lucide="menu" class="h-4 w-4"></i></button>
+        <a href="#contact" class="focus-ring hidden rounded-full bg-ios px-4 py-2 text-sm font-semibold text-white sm:inline-flex">Let's talk</a>
+      </div>
+    </div>
+    <nav id="mobileMenu" class="hidden border-t px-5 py-4 md:hidden" style="border-color: var(--line); background: var(--panel);" aria-label="Mobile navigation">
+      <div class="grid grid-cols-2 gap-3 text-sm font-medium" style="color: var(--subtle);"><a href="#projects">Projects</a><a href="#notes">Notes</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+    </nav>
+  </header>
+
+  <main id="content">
+    <section class="mx-auto grid max-w-5xl gap-10 px-5 pb-16 pt-14 sm:px-8 sm:pt-20 lg:grid-cols-[1.1fr_.9fr] lg:items-center lg:py-28">
+      <div>
+        <p class="mb-5 text-sm font-semibold" style="color: var(--tint);">Available for selected projects</p>
+        <h1 class="max-w-3xl text-5xl font-semibold tracking-tight sm:text-6xl">Useful software, carefully made.</h1>
+        <p class="mt-6 max-w-xl text-lg leading-8" style="color: var(--subtle);">I'm Junn Xavier, a software developer in the Philippines. I design and build web products, internal tools, and automations that make work feel simpler.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#projects" class="focus-ring inline-flex items-center gap-2 rounded-full bg-ios px-5 py-3 text-sm font-semibold text-white">View projects <i data-lucide="arrow-down-right" class="h-4 w-4"></i></a>
+          <a href="#contact" class="focus-ring inline-flex items-center gap-2 rounded-full border px-5 py-3 text-sm font-semibold" style="border-color: var(--line);">Contact me <i data-lucide="mail" class="h-4 w-4"></i></a>
+        </div>
+      </div>
+      <div class="surface overflow-hidden p-3 shadow-sm">
+        <img src="social-card.png" alt="Junn Xavier social profile card" class="block aspect-[1.9/1] w-full rounded-[10px] object-cover" width="1731" height="909">
+      </div>
+    </section>
+
+    <section class="border-y" style="border-color: var(--line); background: var(--panel);">
+      <div class="mx-auto grid max-w-5xl divide-y px-5 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-8" style="border-color: var(--line);">
+        <div class="py-7 sm:pr-8"><p class="text-3xl font-semibold tracking-tight">10+</p><p class="mt-1 text-sm" style="color: var(--subtle);">projects shaped and shipped</p></div>
+        <div class="py-7 sm:px-8"><p class="text-3xl font-semibold tracking-tight">3 years</p><p class="mt-1 text-sm" style="color: var(--subtle);">building products on the web</p></div>
+        <div class="py-7 sm:pl-8"><p class="text-3xl font-semibold tracking-tight">PH</p><p class="mt-1 text-sm" style="color: var(--subtle);">based, working globally</p></div>
+      </div>
+    </section>
+
+    <section id="projects" class="mx-auto max-w-5xl px-5 py-20 sm:px-8">
+      <div class="flex items-end justify-between gap-4"><div><p class="text-sm font-semibold" style="color: var(--tint);">Selected work</p><h2 class="mt-2 text-3xl font-semibold tracking-tight">Projects with a purpose.</h2></div><a class="focus-ring hidden items-center gap-1 text-sm font-semibold sm:inline-flex" href="#contact" style="color: var(--tint);">Start a project <i data-lucide="arrow-up-right" class="h-4 w-4"></i></a></div>
+      <div class="mt-10 grid gap-4 md:grid-cols-3">
+        <article class="surface flex min-h-[270px] flex-col p-5"><span class="app-icon"><i data-lucide="layout-dashboard" class="h-5 w-5"></i></span><div class="mt-auto"><p class="text-xs font-semibold uppercase tracking-wide" style="color: var(--tint);">Web product</p><h3 class="mt-2 text-lg font-semibold">Flagship Project</h3><p class="mt-2 text-sm leading-6" style="color: var(--subtle);">A focused product case study with clear business and user outcomes.</p></div></article>
+        <article class="surface flex min-h-[270px] flex-col p-5"><span class="app-icon"><i data-lucide="workflow" class="h-5 w-5"></i></span><div class="mt-auto"><p class="text-xs font-semibold uppercase tracking-wide" style="color: var(--tint);">Automation</p><h3 class="mt-2 text-lg font-semibold">Operations Tool</h3><p class="mt-2 text-sm leading-6" style="color: var(--subtle);">A reliable workflow that removes repetitive steps and gives teams time back.</p></div></article>
+        <article class="surface flex min-h-[270px] flex-col p-5"><span class="app-icon"><i data-lucide="sparkles" class="h-5 w-5"></i></span><div class="mt-auto"><p class="text-xs font-semibold uppercase tracking-wide" style="color: var(--tint);">Experiment</p><h3 class="mt-2 text-lg font-semibold">Creative Build</h3><p class="mt-2 text-sm leading-6" style="color: var(--subtle);">A small but polished interaction exploring a new technical idea.</p></div></article>
+      </div>
+    </section>
+
+    <section id="notes" class="border-y" style="border-color: var(--line); background: var(--panel);">
+      <div class="mx-auto max-w-5xl px-5 py-20 sm:px-8"><p class="text-sm font-semibold" style="color: var(--tint);">Writing</p><h2 class="mt-2 text-3xl font-semibold tracking-tight">Notes from the build.</h2>
+        <div class="mt-9 divide-y" style="border-color: var(--line);">
+          <article class="grid gap-3 py-6 sm:grid-cols-[1fr_auto] sm:items-center"><div><h3 class="font-semibold">Building a personal website that feels alive</h3><p class="mt-1 text-sm" style="color: var(--subtle);">Making a portfolio useful for both people and search.</p></div><time class="text-sm" datetime="2026-07" style="color: var(--subtle);">Jul 2026</time></article>
+          <article class="grid gap-3 py-6 sm:grid-cols-[1fr_auto] sm:items-center"><div><h3 class="font-semibold">What I want my tools to optimize for</h3><p class="mt-1 text-sm" style="color: var(--subtle);">Speed, clarity, and room to improve without rebuilding everything.</p></div><time class="text-sm" datetime="2026-06" style="color: var(--subtle);">Jun 2026</time></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="mx-auto grid max-w-5xl gap-8 px-5 py-20 sm:px-8 lg:grid-cols-[.8fr_1.2fr]">
+      <div><p class="text-sm font-semibold" style="color: var(--tint);">About</p><h2 class="mt-2 text-3xl font-semibold tracking-tight">Built for the long run.</h2></div>
+      <div class="space-y-6"><p class="text-lg leading-8" style="color: var(--subtle);">My stack centers on TypeScript, React, Next.js, Laravel, Node.js, PostgreSQL, Tailwind CSS, AWS, and Docker. I care about the quiet parts of a product too: dependable systems, readable code, and thoughtful interaction.</p><div class="flex flex-wrap gap-2"> <span class="rounded-full border px-3 py-1.5 text-sm" style="border-color: var(--line);">TypeScript</span><span class="rounded-full border px-3 py-1.5 text-sm" style="border-color: var(--line);">React</span><span class="rounded-full border px-3 py-1.5 text-sm" style="border-color: var(--line);">Laravel</span><span class="rounded-full border px-3 py-1.5 text-sm" style="border-color: var(--line);">PostgreSQL</span><span class="rounded-full border px-3 py-1.5 text-sm" style="border-color: var(--line);">AWS</span></div></div>
+    </section>
+
+    <section id="contact" class="border-t" style="border-color: var(--line); background: var(--panel);">
+      <div class="mx-auto max-w-5xl px-5 py-20 sm:px-8"><p class="text-sm font-semibold" style="color: var(--tint);">Contact</p><h2 class="mt-2 max-w-2xl text-4xl font-semibold tracking-tight">Have a thoughtful project in mind?</h2><p class="mt-4 max-w-xl leading-7" style="color: var(--subtle);">I am open to product work, collaborations, and useful conversations.</p><div class="mt-8 flex flex-wrap gap-3"><a class="focus-ring inline-flex items-center gap-2 rounded-full bg-ios px-5 py-3 text-sm font-semibold text-white" href="mailto:hello@example.com">Email Junn <i data-lucide="arrow-up-right" class="h-4 w-4"></i></a><button id="copyEmail" class="focus-ring inline-flex items-center gap-2 rounded-full border px-5 py-3 text-sm font-semibold" style="border-color: var(--line);" aria-label="Copy email address"><i data-lucide="copy" class="h-4 w-4"></i> Copy email</button></div></div>
+    </section>
+  </main>
+
+  <footer class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-5 py-7 text-sm sm:px-8" style="color: var(--subtle);"><p>© <span id="year"></span> Junn Xavier</p><a class="focus-ring inline-flex items-center gap-1" href="#content">Back to top <i data-lucide="arrow-up" class="h-4 w-4"></i></a></footer>
+
+  <script>
+    lucide.createIcons();
+    const root = document.documentElement;
+    const themeButton = document.getElementById('themeButton');
+    const setTheme = (theme) => { root.classList.toggle('dark', theme === 'dark'); localStorage.setItem('index2-theme', theme); themeButton.setAttribute('aria-label', theme === 'dark' ? 'Use light theme' : 'Use dark theme'); };
+    setTheme(localStorage.getItem('index2-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+    themeButton.addEventListener('click', () => setTheme(root.classList.contains('dark') ? 'light' : 'dark'));
+    const menuButton = document.getElementById('menuButton'); const mobileMenu = document.getElementById('mobileMenu');
+    menuButton.addEventListener('click', () => { const open = menuButton.getAttribute('aria-expanded') === 'true'; menuButton.setAttribute('aria-expanded', String(!open)); menuButton.setAttribute('aria-label', open ? 'Open navigation' : 'Close navigation'); mobileMenu.classList.toggle('hidden', open); });
+    mobileMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => { mobileMenu.classList.add('hidden'); menuButton.setAttribute('aria-expanded', 'false'); menuButton.setAttribute('aria-label', 'Open navigation'); }));
+    document.getElementById('copyEmail').addEventListener('click', async (event) => { await navigator.clipboard.writeText('hello@example.com'); const button = event.currentTarget; button.lastChild.textContent = ' Copied'; setTimeout(() => button.lastChild.textContent = ' Copy email', 1400); });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

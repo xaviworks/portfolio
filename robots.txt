@@ -1,0 +1,3 @@
+# Public portfolio: allow crawlers to index published pages and assets.
+User-agent: *
+Allow: /

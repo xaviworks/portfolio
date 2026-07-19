@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en-PH" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Junn Xavier | Software Developer &amp; Product Builder</title>
+  <meta name="description" content="Junn Xavier is a Philippines-based software developer building practical web products, automation tools, and useful digital experiences.">
+  <meta name="author" content="Junn Xavier">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Junn Xavier">
+  <meta property="og:url" content="/">
+  <meta property="og:title" content="Junn Xavier | Software Developer &amp; Product Builder">
+  <meta property="og:description" content="Practical web products, automation tools, experiments, and writing by Junn Xavier.">
+  <meta property="og:image" content="/social-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1731">
+  <meta property="og:image:height" content="909">
+  <meta property="og:image:alt" content="Junn Xavier, Software Developer and Product Builder">
+  <meta property="og:locale" content="en_PH">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Junn Xavier | Software Developer &amp; Product Builder">
+  <meta name="twitter:description" content="Practical web products, automation tools, experiments, and writing by Junn Xavier.">
+  <meta name="twitter:image" content="/social-card.png">
+  <meta name="twitter:image:alt" content="Junn Xavier, Software Developer and Product Builder">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Geist+Mono:wght@300..700&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Geist', 'system-ui', 'sans-serif'],
+            mono: ['Geist Mono', 'ui-monospace', 'monospace']
+          },
+          colors: {
+            ink: '#111111',
+            paper: '#fbfbfa'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #fbfbfa;
+      --ink: #111111;
+      --muted: #777777;
+      --line: #e7e5e0;
+      --soft: #f2f1ee;
+    }
+    .dark {
+      color-scheme: dark;
+      --bg: #111113;
+      --ink: #f5f5f2;
+      --muted: #aaa9a4;
+      --line: #2b2b2f;
+      --soft: #19191d;
+    }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Geist, system-ui, sans-serif;
+    }
+    .mono { font-family: 'Geist Mono', ui-monospace, monospace; }
+    .dots {
+      background-image: radial-gradient(circle at center, color-mix(in srgb, var(--ink) 16%, transparent) 1px, transparent 1.7px);
+      background-size: 18px 18px;
+    }
+    .profile-art {
+      background-image: radial-gradient(circle at center, color-mix(in srgb, var(--ink) 18%, transparent) 1px, transparent 1.6px);
+      background-size: 13px 13px;
+      border: 1px solid var(--line);
+      display: grid;
+      overflow: hidden;
+      place-items: center;
+      position: relative;
+    }
+    .profile-art::before,
+    .profile-art::after {
+      border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+      border-radius: 999px;
+      content: '';
+      position: absolute;
+    }
+    .profile-art::before { height: 75%; width: 75%; }
+    .profile-art::after { height: 52%; width: 52%; }
+    .profile-art span {
+      background: var(--bg);
+      border: 1px solid var(--ink);
+      font-family: 'Geist Mono', ui-monospace, monospace;
+      font-size: 3.5rem;
+      line-height: 1;
+      padding: 1.1rem 1rem;
+      position: relative;
+      z-index: 1;
+    }
+    .focus-ring:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 4px;
+    }
+    .theme-anim, .theme-anim * {
+      transition: background-color .35s ease, border-color .35s ease, color .35s ease;
+    }
+    .skip-link {
+      left: 1rem;
+      position: fixed;
+      top: -4rem;
+      z-index: 60;
+    }
+    .skip-link:focus { top: 1rem; }
+  </style>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "/#person",
+          "name": "Junn Xavier",
+          "jobTitle": "Software Developer and Product Builder",
+          "description": "Philippines-based software developer building practical web products, automation tools, and useful digital experiences.",
+          "url": "/",
+          "image": "/social-card.png",
+          "email": "mailto:hello@example.com",
+          "address": { "@type": "PostalAddress", "addressCountry": "PH" },
+          "knowsAbout": ["Web development", "TypeScript", "React", "Laravel", "Node.js", "PostgreSQL", "Automation"]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "/#website",
+          "name": "Junn Xavier",
+          "url": "/",
+          "description": "Portfolio, projects, writing, and experience from Junn Xavier."
+        },
+        {
+          "@type": "ProfilePage",
+          "@id": "/#webpage",
+          "url": "/",
+          "name": "Junn Xavier | Software Developer and Product Builder",
+          "description": "Portfolio, projects, writing, and experience from Junn Xavier.",
+          "isPartOf": { "@id": "/#website" },
+          "mainEntity": { "@id": "/#person" },
+          "inLanguage": "en-PH"
+        }
+      ]
+    }
+  </script>
+</head>
+<body class="min-h-screen antialiased">
+  <a class="skip-link focus-ring border px-4 py-2 mono text-sm" href="#main-content" style="border-color: var(--line); background: var(--bg);">Skip to content</a>
+  <div class="pointer-events-none fixed inset-0 -z-10">
+    <div class="dots absolute right-0 top-0 h-[70vh] w-[64vw] opacity-70"></div>
+    <div class="dots absolute bottom-0 left-0 h-[50vh] w-[48vw] opacity-50"></div>
+  </div>
+
+  <nav aria-label="Primary navigation" class="fixed inset-y-0 left-0 z-30 hidden w-60 border-r px-8 py-9 xl:flex xl:flex-col" style="border-color: var(--line); background: var(--bg);">
+    <a href="#main-content" class="mono text-sm font-medium">Junn Xavier</a>
+
+    <div class="mt-12 space-y-3 mono text-sm" style="color: var(--muted);">
+      <a class="block hover:text-current" href="#projects">Projects</a>
+      <a class="block hover:text-current" href="#experience">Experience</a>
+      <a class="block hover:text-current" href="#stack">Stack</a>
+      <a class="block hover:text-current" href="#writing">Writing</a>
+      <a class="block hover:text-current" href="#contact">Contact</a>
+    </div>
+
+    <div class="mt-10 border-t pt-7" style="border-color: var(--line);">
+      <button id="askButton" class="focus-ring mono flex w-full items-center justify-between text-left text-sm" style="color: var(--muted);">
+        Ask anything
+        <span class="rounded border px-1.5 py-0.5 text-[10px]" style="border-color: var(--line);">⌘ K</span>
+      </button>
+    </div>
+
+    <div class="mt-auto space-y-7">
+      <div class="flex items-center gap-2">
+        <button class="theme-choice focus-ring rounded-full border px-3 py-1 mono text-xs" data-theme="light" style="border-color: var(--line);">light</button>
+        <button class="theme-choice focus-ring rounded-full border px-3 py-1 mono text-xs" data-theme="dark" style="border-color: var(--line);">dark</button>
+      </div>
+      <p class="text-sm leading-6" style="color: var(--muted);">For work, collabs, and everything else, reach me at</p>
+      <a href="mailto:hello@example.com" class="mono text-sm font-semibold">hello@example.com</a>
+    </div>
+  </nav>
+
+  <header class="sticky top-0 z-20 flex items-center justify-between border-b px-5 py-4 backdrop-blur xl:hidden" style="border-color: var(--line); background: color-mix(in srgb, var(--bg) 88%, transparent);">
+    <a href="#main-content" class="mono text-sm font-medium">Junn Xavier</a>
+    <button id="mobileMenuButton" class="focus-ring mono text-sm" aria-expanded="false" aria-controls="mobileMenu">menu</button>
+  </header>
+
+  <nav id="mobileMenu" aria-label="Mobile navigation" class="hidden border-b px-5 py-5 xl:hidden" style="border-color: var(--line); background: var(--bg);">
+    <div class="grid grid-cols-2 gap-x-5 gap-y-4 mono text-sm" style="color: var(--muted);">
+      <a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#stack">Stack</a><a href="#writing">Writing</a><a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <main id="main-content" class="min-w-0 xl:pl-60">
+    <section class="mx-auto grid min-h-[calc(100svh-65px)] max-w-3xl items-center gap-10 px-6 py-16 sm:px-10 sm:py-20 xl:min-h-[56vh] xl:grid-cols-[minmax(16rem,1fr)_minmax(0,1fr)] xl:items-start xl:gap-14 xl:pt-36 xl:pb-16">
+      <figure class="profile-art mx-auto aspect-square w-full max-w-[240px] sm:max-w-[280px] xl:max-w-[300px]" aria-label="Junn Xavier monogram placeholder">
+        <span>JX</span>
+      </figure>
+
+      <div>
+        <h1 class="mono text-5xl leading-none tracking-normal">Junn Xavier</h1>
+        <p class="mt-7 max-w-sm text-lg leading-8" style="color: var(--muted);">I am a Philippines-based software developer. I build modern web products, useful automation, and practical digital experiences.</p>
+        <p class="mt-6 max-w-sm text-lg leading-8" style="color: var(--muted);">I turn rough ideas into reliable products that people can genuinely use.</p>
+        <div class="mt-9 flex flex-wrap gap-4 mono text-sm" style="color: var(--muted);">
+          <a href="https://github.com/" target="_blank" rel="noreferrer" class="hover:text-current">github ↗</a>
+          <a href="https://linkedin.com/" target="_blank" rel="noreferrer" class="hover:text-current">linkedin ↗</a>
+          <a href="mailto:hello@example.com" class="hover:text-current">email</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-3xl border-y px-6 sm:px-10" style="border-color: var(--line);">
+      <div class="grid divide-y sm:grid-cols-4 sm:divide-x sm:divide-y-0" style="border-color: var(--line);">
+        <div class="py-7 sm:px-7"><p class="mono text-3xl">10+</p><p class="mono mt-2 text-xs uppercase tracking-widest" style="color: var(--muted);">projects</p></div>
+        <div class="py-7 sm:px-7"><p class="mono text-3xl">3 yrs</p><p class="mono mt-2 text-xs uppercase tracking-widest" style="color: var(--muted);">shipping</p></div>
+        <div class="py-7 sm:px-7"><p class="mono text-3xl">5</p><p class="mono mt-2 text-xs uppercase tracking-widest" style="color: var(--muted);">domains</p></div>
+        <div class="py-7 sm:px-7"><p class="mono text-3xl">PH</p><p class="mono mt-2 text-xs uppercase tracking-widest" style="color: var(--muted);">based</p></div>
+      </div>
+    </section>
+
+    <section id="writing" aria-labelledby="writing-heading" class="mx-auto max-w-3xl px-6 py-20 sm:px-10">
+      <div class="mb-12 flex items-end justify-between gap-6">
+        <h2 id="writing-heading" class="mono text-lg" style="color: var(--muted);">01 - writing</h2>
+        <a href="#writing" class="mono text-sm" style="color: var(--muted);">all posts →</a>
+      </div>
+      <div class="divide-y" style="border-color: var(--line);">
+        <article class="grid gap-3 py-7 sm:grid-cols-[1fr_auto]">
+          <div>
+            <h3 class="text-xl font-semibold">Building a Personal Website That Feels Alive</h3>
+            <p class="mt-2 max-w-2xl text-base leading-7" style="color: var(--muted);">Notes on turning a portfolio into a useful base camp for work, projects, and public proof.</p>
+          </div>
+          <time class="mono text-sm" datetime="2026-07">Jul 2026</time>
+        </article>
+        <article class="grid gap-3 py-7 sm:grid-cols-[1fr_auto]">
+          <div>
+            <h3 class="text-xl font-semibold">What I Want My Stack To Optimize For</h3>
+            <p class="mt-2 max-w-2xl text-base leading-7" style="color: var(--muted);">Speed, maintainability, simple deployment, and room for interactive details.</p>
+          </div>
+          <time class="mono text-sm" datetime="2026-06">Jun 2026</time>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-heading" class="mx-auto max-w-3xl px-6 py-20 sm:px-10">
+      <div class="mb-12 flex items-end justify-between gap-6">
+        <h2 id="projects-heading" class="mono text-lg" style="color: var(--muted);">02 - selected software projects</h2>
+        <a href="#projects" class="mono text-sm" style="color: var(--muted);">all projects →</a>
+      </div>
+      <div class="grid gap-4 md:grid-cols-3">
+        <article class="border p-5" style="border-color: var(--line); background: var(--soft);">
+          <div class="mb-8 flex h-12 w-12 items-center justify-center rounded bg-ink text-paper mono">01</div>
+          <h3 class="text-lg font-semibold">Flagship Project</h3>
+          <p class="mt-3 leading-7" style="color: var(--muted);">A case study slot for your strongest web application, client build, or product experiment.</p>
+          <p class="mono mt-5 text-xs" style="color: var(--muted);">web product · case study</p>
+        </article>
+        <article class="border p-5" style="border-color: var(--line);">
+          <div class="mb-8 flex h-12 w-12 items-center justify-center rounded bg-ink text-paper mono">02</div>
+          <h3 class="text-lg font-semibold">Automation Tool</h3>
+          <p class="mt-3 leading-7" style="color: var(--muted);">A workflow, internal tool, dashboard, or AI-powered utility designed to save people time.</p>
+          <p class="mono mt-5 text-xs" style="color: var(--muted);">automation · systems</p>
+        </article>
+        <article class="border p-5" style="border-color: var(--line);">
+          <div class="mb-8 flex h-12 w-12 items-center justify-center rounded bg-ink text-paper mono">03</div>
+          <h3 class="text-lg font-semibold">Creative Build</h3>
+          <p class="mt-3 leading-7" style="color: var(--muted);">A smaller polished experiment that demonstrates technical range, interaction design, and curiosity.</p>
+          <p class="mono mt-5 text-xs" style="color: var(--muted);">experiment · frontend</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience" aria-labelledby="experience-heading" class="mx-auto max-w-3xl px-6 py-20 sm:px-10">
+      <h2 id="experience-heading" class="mono mb-12 text-lg" style="color: var(--muted);">03 - software development experience</h2>
+      <div class="divide-y" style="border-color: var(--line);">
+        <div class="grid gap-3 py-6 sm:grid-cols-[8rem_1fr]">
+          <p class="mono" style="color: var(--muted);">2026</p>
+          <div><h3 class="font-semibold">Your Current Role</h3><p class="mt-1" style="color: var(--muted);">Company or independent work</p></div>
+        </div>
+        <div class="grid gap-3 py-6 sm:grid-cols-[8rem_1fr]">
+          <p class="mono" style="color: var(--muted);">2025</p>
+          <div><h3 class="font-semibold">Previous Role</h3><p class="mt-1" style="color: var(--muted);">A crisp sentence about scope and impact</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="stack" aria-labelledby="stack-heading" class="mx-auto max-w-3xl px-6 py-20 sm:px-10">
+      <div class="grid gap-8 border-y py-12 md:grid-cols-[12rem_1fr]" style="border-color: var(--line);">
+        <h2 id="stack-heading" class="mono text-lg" style="color: var(--muted);">04 - technical stack</h2>
+        <ul class="flex flex-wrap gap-x-4 gap-y-3 text-2xl leading-10" aria-label="Technical skills">
+          <li>TypeScript</li><li>React</li><li>Next.js</li><li>Laravel</li><li>Node.js</li><li>PostgreSQL</li><li>Tailwind CSS</li><li>AWS</li><li>Docker</li><li>OpenAI</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-heading" class="mx-auto max-w-3xl px-6 py-20 sm:px-10">
+      <h2 id="contact-heading" class="mono text-lg" style="color: var(--muted);">05 - work with Junn Xavier</h2>
+      <p class="mt-8 max-w-2xl text-3xl leading-tight">For work, collaborations, or just to compare notes, drop me a line.</p>
+      <div class="mt-8 flex flex-wrap items-center gap-4">
+        <a href="mailto:hello@example.com" class="mono text-lg font-semibold">hello@example.com</a>
+        <button id="copyEmail" class="focus-ring border px-4 py-2 mono text-sm" style="border-color: var(--line);" aria-label="Copy email address">Copy</button>
+      </div>
+    </section>
+    <footer class="mx-auto max-w-3xl border-t px-6 py-8 sm:px-10" style="border-color: var(--line);">
+      <p class="mono text-xs" style="color: var(--muted);">© <span id="year"></span> Junn Xavier. Software developer and product builder in the Philippines.</p>
+    </footer>
+  </main>
+
+  <div id="commandOverlay" class="fixed inset-0 z-50 hidden items-start justify-center px-5 pt-28 backdrop-blur-md" style="background: color-mix(in srgb, var(--bg) 78%, transparent);">
+    <div class="w-full max-w-xl border p-5" style="border-color: var(--line); background: var(--bg);">
+      <p class="mono text-sm" style="color: var(--muted);">what do you want to ask?</p>
+      <input id="commandInput" class="mt-5 w-full bg-transparent text-2xl outline-none" placeholder="try: projects, stack, email" autocomplete="off">
+      <div class="mt-6 grid gap-2 mono text-sm" style="color: var(--muted);">
+        <button class="command-option text-left" data-target="projects">open projects</button>
+        <button class="command-option text-left" data-target="stack">view stack</button>
+        <button class="command-option text-left" data-target="contact">contact</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    root.classList.toggle('dark', savedTheme === 'dark');
+
+    document.querySelectorAll('.theme-choice').forEach((button) => {
+      button.addEventListener('click', () => {
+        root.classList.add('theme-anim');
+        const theme = button.dataset.theme;
+        root.classList.toggle('dark', theme === 'dark');
+        localStorage.setItem('theme', theme);
+        setTimeout(() => root.classList.remove('theme-anim'), 360);
+      });
+    });
+
+    const overlay = document.getElementById('commandOverlay');
+    const commandInput = document.getElementById('commandInput');
+    const openCommand = () => {
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+      setTimeout(() => commandInput.focus(), 20);
+    };
+    const closeCommand = () => {
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+      commandInput.value = '';
+    };
+
+    const askButton = document.getElementById('askButton');
+    if (askButton) askButton.addEventListener('click', openCommand);
+    const mobileMenuButton = document.getElementById('mobileMenuButton');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuButton.addEventListener('click', () => {
+      const isOpen = mobileMenuButton.getAttribute('aria-expanded') === 'true';
+      mobileMenuButton.setAttribute('aria-expanded', String(!isOpen));
+      mobileMenuButton.textContent = isOpen ? 'menu' : 'close';
+      mobileMenu.classList.toggle('hidden', isOpen);
+    });
+    mobileMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+      mobileMenuButton.setAttribute('aria-expanded', 'false');
+      mobileMenuButton.textContent = 'menu';
+      mobileMenu.classList.add('hidden');
+    }));
+    document.addEventListener('keydown', (event) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        openCommand();
+      }
+      if (event.key === 'Escape') closeCommand();
+    });
+    overlay.addEventListener('click', (event) => {
+      if (event.target === overlay) closeCommand();
+    });
+    document.querySelectorAll('.command-option').forEach((button) => {
+      button.addEventListener('click', () => {
+        closeCommand();
+        document.getElementById(button.dataset.target).scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    document.getElementById('copyEmail').addEventListener('click', async (event) => {
+      await navigator.clipboard.writeText('hello@example.com');
+      event.currentTarget.textContent = 'Copied';
+      setTimeout(() => event.currentTarget.textContent = 'Copy', 1300);
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
