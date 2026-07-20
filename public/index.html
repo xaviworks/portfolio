@@ -35,7 +35,18 @@
     body { background: var(--canvas); color: var(--ink); font-family: Inter, system-ui, sans-serif; }
     .glass { background: color-mix(in srgb, var(--canvas) 84%, transparent); backdrop-filter: blur(18px) saturate(150%); }
     .surface { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
+    .portrait-stage { align-self: center; justify-self: center; max-width: 32rem; width: 100%; }
+    .portrait-canvas { display: block; height: auto; width: 100%; }
     .app-icon { align-items: center; background: var(--tint-soft); border-radius: 13px; color: var(--tint); display: inline-flex; height: 46px; justify-content: center; width: 46px; }
+    .theme-menu { position: relative; }
+    .theme-menu summary { align-items: center; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; display: flex; height: 36px; justify-content: center; list-style: none; width: 36px; }
+    .theme-menu summary::-webkit-details-marker { display: none; }
+    .theme-options { backdrop-filter: blur(18px) saturate(150%); background: color-mix(in srgb, var(--panel) 88%, transparent); border: 1px solid var(--line); border-radius: 15px; box-shadow: 0 12px 30px color-mix(in srgb, #000 18%, transparent); display: flex; gap: 3px; padding: 4px; position: absolute; right: 0; top: calc(100% + 8px); width: 264px; z-index: 30; }
+    .theme-option { align-items: center; background: transparent; border: 0; border-radius: 11px; color: var(--subtle); cursor: pointer; display: flex; flex: 1; font: inherit; font-size: 0.75rem; gap: 4px; justify-content: center; padding: 9px 6px; text-align: center; }
+    .theme-option:hover, .theme-option:focus-visible, .theme-option[data-active="true"] { background: var(--tint-soft); color: var(--tint); outline: none; }
+    .theme-option .theme-check { opacity: 0; }
+    .theme-option[data-active="true"] .theme-check { opacity: 1; }
+    @media (max-width: 380px) { .theme-options { width: 248px; } .theme-option { font-size: 0.7rem; } }
     .focus-ring:focus-visible { outline: 3px solid color-mix(in srgb, var(--tint) 55%, transparent); outline-offset: 3px; }
     .skip-link { left: 1rem; position: fixed; top: -4rem; z-index: 60; }
     .skip-link:focus { top: 1rem; }
@@ -54,7 +65,14 @@
         <a class="hover:text-[var(--ink)]" href="#projects">Projects</a><a class="hover:text-[var(--ink)]" href="#notes">Notes</a><a class="hover:text-[var(--ink)]" href="#about">About</a>
       </nav>
       <div class="flex items-center gap-2">
-        <button id="themeButton" class="focus-ring flex h-9 w-9 items-center justify-center rounded-full border" style="border-color: var(--line);" aria-label="Toggle color theme" title="Toggle color theme"><i data-lucide="sun-medium" class="h-4 w-4"></i></button>
+        <details id="themeMenu" class="theme-menu">
+          <summary class="focus-ring" aria-label="Choose color theme" title="Choose color theme"><i data-lucide="sun-medium" class="h-4 w-4"></i></summary>
+          <div class="theme-options" role="group" aria-label="Color theme">
+            <button class="theme-option" type="button" data-theme-option="light"><span class="flex items-center gap-2"><i data-lucide="sun-medium" class="h-4 w-4"></i>Light</span><i data-lucide="check" class="theme-check h-4 w-4"></i></button>
+            <button class="theme-option" type="button" data-theme-option="dark"><span class="flex items-center gap-2"><i data-lucide="moon" class="h-4 w-4"></i>Dark</span><i data-lucide="check" class="theme-check h-4 w-4"></i></button>
+            <button class="theme-option" type="button" data-theme-option="system"><span class="flex items-center gap-2"><i data-lucide="monitor" class="h-4 w-4"></i>System</span><i data-lucide="check" class="theme-check h-4 w-4"></i></button>
+          </div>
+        </details>
         <button id="menuButton" class="focus-ring flex h-9 w-9 items-center justify-center rounded-full border md:hidden" style="border-color: var(--line);" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileMenu"><i data-lucide="menu" class="h-4 w-4"></i></button>
         <a href="#contact" class="focus-ring hidden rounded-full bg-ios px-4 py-2 text-sm font-semibold text-white sm:inline-flex">Let's talk</a>
       </div>
@@ -75,9 +93,10 @@
           <a href="#contact" class="focus-ring inline-flex items-center gap-2 rounded-full border px-5 py-3 text-sm font-semibold" style="border-color: var(--line);">Contact me <i data-lucide="mail" class="h-4 w-4"></i></a>
         </div>
       </div>
-      <div class="surface overflow-hidden p-3 shadow-sm">
-        <img src="social-card.png" alt="Junn Xavier social profile card" class="block aspect-[1.9/1] w-full rounded-[10px] object-cover" width="1731" height="909">
-      </div>
+      <figure class="portrait-stage" aria-label="Text portrait of Junn Xavier Adalid made from repeating xaviworks letters">
+        <canvas id="portraitCanvas" class="portrait-canvas" hidden></canvas>
+        <img id="portraitSource" src="myphoto.png" alt="Portrait of Junn Xavier Adalid" class="block aspect-[4/3] w-full object-cover" width="1448" height="1086">
+      </figure>
     </section>
 
     <section class="border-y" style="border-color: var(--line); background: var(--panel);">
@@ -121,15 +140,103 @@
   <script>
     lucide.createIcons();
     const root = document.documentElement;
-    const themeButton = document.getElementById('themeButton');
-    const setTheme = (theme) => { root.classList.toggle('dark', theme === 'dark'); localStorage.setItem('index2-theme', theme); themeButton.setAttribute('aria-label', theme === 'dark' ? 'Use light theme' : 'Use dark theme'); };
-    setTheme(localStorage.getItem('index2-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
-    themeButton.addEventListener('click', () => setTheme(root.classList.contains('dark') ? 'light' : 'dark'));
+    const themeMenu = document.getElementById('themeMenu');
+    const colorScheme = matchMedia('(prefers-color-scheme: dark)');
+    const setTheme = (mode) => {
+      const resolvedTheme = mode === 'system' ? (colorScheme.matches ? 'dark' : 'light') : mode;
+      root.classList.toggle('dark', resolvedTheme === 'dark');
+      localStorage.setItem('index2-theme', mode);
+      document.querySelectorAll('[data-theme-option]').forEach((option) => option.dataset.active = String(option.dataset.themeOption === mode));
+    };
+    setTheme(localStorage.getItem('index2-theme') || 'light');
+    document.querySelectorAll('[data-theme-option]').forEach((option) => option.addEventListener('click', () => { setTheme(option.dataset.themeOption); themeMenu.removeAttribute('open'); renderTextPortrait(); }));
+    colorScheme.addEventListener('change', () => { if (localStorage.getItem('index2-theme') === 'system') { setTheme('system'); renderTextPortrait(); } });
+    document.addEventListener('click', (event) => { if (!themeMenu.contains(event.target)) themeMenu.removeAttribute('open'); });
     const menuButton = document.getElementById('menuButton'); const mobileMenu = document.getElementById('mobileMenu');
     menuButton.addEventListener('click', () => { const open = menuButton.getAttribute('aria-expanded') === 'true'; menuButton.setAttribute('aria-expanded', String(!open)); menuButton.setAttribute('aria-label', open ? 'Open navigation' : 'Close navigation'); mobileMenu.classList.toggle('hidden', open); });
     mobileMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => { mobileMenu.classList.add('hidden'); menuButton.setAttribute('aria-expanded', 'false'); menuButton.setAttribute('aria-label', 'Open navigation'); }));
     document.getElementById('copyEmail').addEventListener('click', async (event) => { await navigator.clipboard.writeText('hello@example.com'); const button = event.currentTarget; button.lastChild.textContent = ' Copied'; setTimeout(() => button.lastChild.textContent = ' Copy email', 1400); });
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    const portraitCanvas = document.getElementById('portraitCanvas');
+    const portraitSource = document.getElementById('portraitSource');
+    const portraitContext = portraitCanvas.getContext('2d');
+    const phrase = 'xaviworks';
+
+    const renderTextPortrait = () => {
+      if (!portraitSource.complete || !portraitSource.naturalWidth) return;
+
+      const width = Math.min(720, Math.max(280, Math.round(portraitSource.parentElement.clientWidth)));
+      const height = Math.round(width * 0.75);
+      const cell = Math.max(4, Math.round(width / 135));
+      const sample = document.createElement('canvas');
+      sample.width = width;
+      sample.height = height;
+      const sampleContext = sample.getContext('2d', { willReadFrequently: true });
+      const scale = Math.max(width / portraitSource.naturalWidth, height / portraitSource.naturalHeight) * 1.3;
+      const drawWidth = portraitSource.naturalWidth * scale;
+      const drawHeight = portraitSource.naturalHeight * scale;
+
+      sampleContext.fillStyle = '#fbfbfa';
+      sampleContext.fillRect(0, 0, width, height);
+      sampleContext.drawImage(portraitSource, (width - drawWidth) / 2, ((height - drawHeight) / 2) + (height * 0.06), drawWidth, drawHeight);
+
+      portraitCanvas.width = width;
+      portraitCanvas.height = height;
+      const pixels = sampleContext.getImageData(0, 0, width, height).data;
+      const basePortrait = portraitContext.createImageData(width, height);
+      const isDark = root.classList.contains('dark');
+      const ink = isDark ? 245 : 17;
+      const baseOpacity = isDark ? 180 : 145;
+      for (let pixel = 0; pixel < pixels.length; pixel += 4) {
+        const red = pixels[pixel];
+        const green = pixels[pixel + 1];
+        const blue = pixels[pixel + 2];
+        const brightness = (red * 0.299) + (green * 0.587) + (blue * 0.114);
+        const adjustedBrightness = Math.min(255, Math.max(0, ((brightness - 190) * 1.8) + 190));
+        if (isDark) {
+          const chroma = Math.max(red, green, blue) - Math.min(red, green, blue);
+          const foreground = Math.min(1, Math.max((255 - brightness) / 130, chroma / 62));
+          basePortrait.data[pixel] = red;
+          basePortrait.data[pixel + 1] = green;
+          basePortrait.data[pixel + 2] = blue;
+          basePortrait.data[pixel + 3] = Math.round(foreground * 255);
+        } else {
+          basePortrait.data[pixel] = ink;
+          basePortrait.data[pixel + 1] = ink;
+          basePortrait.data[pixel + 2] = ink;
+          basePortrait.data[pixel + 3] = Math.round((1 - (adjustedBrightness / 255)) * baseOpacity);
+        }
+      }
+      portraitContext.putImageData(basePortrait, 0, 0);
+      portraitContext.fillStyle = isDark ? '#e5e5e7' : '#111111';
+      portraitContext.font = `${Math.max(5, cell + 1)}px "JetBrains Mono", monospace`;
+      portraitContext.textAlign = 'center';
+      portraitContext.textBaseline = 'middle';
+
+      let characterIndex = 0;
+      for (let y = 0; y < height; y += cell) {
+        for (let x = 0; x < width; x += cell) {
+          const pixel = ((Math.min(height - 1, y) * width) + Math.min(width - 1, x)) * 4;
+          const brightness = (pixels[pixel] * 0.299) + (pixels[pixel + 1] * 0.587) + (pixels[pixel + 2] * 0.114);
+          const adjustedBrightness = Math.min(255, Math.max(0, ((brightness - 190) * 1.8) + 190));
+          const opacity = isDark
+            ? Math.min(0.6, Math.pow(1 - (brightness / 255), 0.72) * 0.75)
+            : Math.min(1, Math.pow(1 - (adjustedBrightness / 255), 0.72) * 1.25);
+          if (opacity < 0.035) continue;
+          portraitContext.globalAlpha = opacity;
+          portraitContext.fillText(phrase[characterIndex % phrase.length], x + (cell / 2), y + (cell / 2));
+          characterIndex += 1;
+        }
+      }
+      portraitContext.globalAlpha = 1;
+      portraitCanvas.hidden = false;
+      portraitSource.style.display = 'none';
+    };
+
+    portraitSource.addEventListener('load', renderTextPortrait);
+    new ResizeObserver(renderTextPortrait).observe(portraitSource.parentElement);
+    renderTextPortrait();
   </script>
 </body>
 </html>
